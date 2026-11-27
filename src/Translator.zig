@@ -3699,7 +3699,10 @@ fn transStringLiteral(
     used: ResultUsed,
 ) TransError!ZigNode {
     switch (literal.kind) {
-        .ascii => return t.transNarrowStringLiteral(expr, literal, .char, used, .in_type),
+        .ascii => {
+            const elem_type = try t.transType(scope, literal.qt.childType(t.comp), literal.literal_tok);
+            return t.transNarrowStringLiteral(expr, literal, elem_type, used, .in_type);
+        },
         .utf8 => return t.transNarrowStringLiteral(expr, literal, .u8, used, .in_type),
         .utf16, .utf32, .wide => {
             const array_type = try t.transType(scope, literal.qt, literal.literal_tok);
