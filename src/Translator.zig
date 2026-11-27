@@ -3346,15 +3346,16 @@ fn transArrayAccess(t: *Translator, scope: *Scope, array_access: Node.ArrayAcces
 
     const base_node = opt_base orelse try t.transExpr(scope, base, .used_non_bool);
     const index = index: {
-        const index = try t.transExpr(scope, array_access.index, .coerced_non_bool);
         if (vec_base and !t.tree.value_map.contains(array_access.index)) {
             // Runtime vector index
+            const index = try t.transExpr(scope, array_access.index, .coerced_non_bool);
             return t.createHelperCallNode(.vectorIndexLoad, &.{ base_node, index });
         }
 
         const index_qt = array_access.index.qt(t.tree);
         const maybe_bigger_than_usize = type: switch (index_qt.base(t.comp).type) {
             .bool => {
+                const index = try t.transExpr(scope, array_access.index, .coerced_non_bool);
                 break :index try ZigTag.int_from_bool.create(t.arena, index);
             },
             .int => |int| switch (int) {
@@ -3372,7 +3373,9 @@ fn transArrayAccess(t: *Translator, scope: *Scope, array_access: Node.ArrayAcces
             false;
         const is_signed = t.signedness(index_qt) == .signed;
 
-        if (is_signed and !is_nonnegative_int_literal) {
+        const sign_extend = is_signed and !is_nonnegative_int_literal;
+        const index = try t.transExpr(scope, array_access.index, if (sign_extend or maybe_bigger_than_usize) .used_non_bool else .coerced_non_bool);
+        if (sign_extend) {
             // First cast to `isize` to get proper sign extension and
             // then @bitCast to `usize` to satisfy the compiler.
             const index_isize = try ZigTag.as.create(t.arena, .{

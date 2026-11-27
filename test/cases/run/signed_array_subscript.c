@@ -6,6 +6,8 @@ int main(void) {
     int arr[] = {40, 41, 42, 43};
     int *ptr = arr + 3;
     if (ptr[-1] != 42) abort();
+    uint32_t offset = UINT32_MAX;
+    if (ptr[(int32_t)offset] != 42) abort();
     TEST_NEGATIVE(int);
     TEST_NEGATIVE(long);
     TEST_NEGATIVE(long long);
@@ -20,6 +22,8 @@ int main(void) {
     TEST_UNSIGNED(size_t);
 #ifdef __SIZEOF_INT128__
     TEST_UNSIGNED(unsigned __int128);
+    __int128 wide_index = 2;
+    if (arr[(unsigned __int128)wide_index] != 42) abort();
 #endif
     return 0;
 }
