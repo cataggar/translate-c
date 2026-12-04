@@ -1,11 +1,11 @@
 .{
     .name = .translate_c,
 
-    .version = "3.0.0-dev.1",
+    .version = "3.0.0-dev.2",
 
     .fingerprint = 0x1c84f6455a54f043, // Changing this has security and trust implications.
 
-    .minimum_zig_version = "0.18.0-dev.1452+1261d08ff",
+    .minimum_zig_version = "0.18.0-dev.1612+65d12cada",
 
     .dependencies = .{
         .aro = .{
