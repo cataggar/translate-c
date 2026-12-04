@@ -62,7 +62,7 @@ default_init: ?bool = null,
 /// Mirrors the -fstrict-flex-arrays=<n> compiler flag.
 strict_flex_arrays: StrictFlexArraysLevel,
 /// Override `char` signedness both in the C frontend and in translate-c.
-char_signedness: ?std.builtin.Signedness = null,
+char_signedness: ?std.builtin.Signedness = .unsigned,
 /// Extra arguments passed to Aro
 extra_args: []const []const u8 = &.{},
 
