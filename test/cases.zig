@@ -94,6 +94,7 @@ pub fn lowerCases(
                 .c_source_file = source_file,
                 .target = case_target,
                 .optimize = optimize,
+                .char_signedness = null,
             };
 
             var args_array: std.ArrayList([]const u8) = .empty;
