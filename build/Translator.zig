@@ -185,6 +185,25 @@ pub fn initInner(
         .run = run,
     };
 }
+
+/// Adds the translated module to the package's module set, making it available to other packages
+/// which depend on this one. To keep a module private, access the `Translator.mod` field directly
+/// instead of calling this function.
+pub fn addModule(self: *const Translator, b: *Build, name: []const u8) *Build.Module {
+    const p = b.package;
+    const graph = b.graph;
+    const arena = graph.arena;
+    const gop = p.modules.getOrPutValue(
+        arena,
+        graph.dupeString(name),
+        self.mod,
+    ) catch @panic("OOM");
+    if (gop.found_existing) {
+        std.debug.panic("a module named {q} has already been added to the package", .{name});
+    }
+    return self.mod;
+}
+
 /// Intended for use only by the translate-c package itself.
 pub const TranslateCConfig = struct {
     exe: *Build.Step.Compile,

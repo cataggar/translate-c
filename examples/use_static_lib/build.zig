@@ -28,6 +28,10 @@ pub fn build(b: *std.Build) !void {
     // library.
     trans_libfoo.linkLibrary(libfoo);
 
+    // This adds the translated module to this packages's module set. We could
+    // alternatively access the `.mod` field directly to keep it private.
+    const trans_libfoo_mod = trans_libfoo.addModule(b, "libfoo");
+
     // We've now exposed `libfoo` as a Zig module! We can set up a compilation for a normal
     // Zig executable, include the generated module `trans_libfoo.mod`, and everything will
     // work. Let's check that `main.zig` works as expected.
@@ -37,7 +41,7 @@ pub fn build(b: *std.Build) !void {
         .target = target,
         .optimize = optimize,
     });
-    main_mod.addImport("foo", trans_libfoo.mod);
+    main_mod.addImport("foo", trans_libfoo_mod);
     const main_exe = b.addExecutable(.{
         .name = "main",
         .root_module = main_mod,
