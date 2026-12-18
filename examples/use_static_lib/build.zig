@@ -15,7 +15,7 @@ pub fn build(b: *std.Build) !void {
 
     // Create a `Translator` for C source code which `#include`s the needed headers.
     // If necessary, it could also include different headers, define macros, etc.
-    const trans_libfoo: Translator = .init(translate_c, .{
+    const trans_libfoo: Translator = .init(b, translate_c, .{
         .c_source_file = b.addWriteFiles().add("c.h",
             \\#include <foo/add.h>
             \\#include <foo/print.h>
