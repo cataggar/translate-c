@@ -48,7 +48,7 @@ pub fn build(b: *std.Build) !void {
     });
 
     const test_step = b.step("test", "Build and test the executable");
-    b.default_step = test_step;
+    b.setDefaultStep(test_step);
 
     // Windows libc changes stdout newlines to CRLF by default.
     const newline: []const u8 = if (target.result.os.tag == .windows) "\r\n" else "\n";

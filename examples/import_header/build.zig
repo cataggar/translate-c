@@ -38,7 +38,7 @@ pub fn build(b: *std.Build) !void {
     // Lastly, build and run that test.
 
     const test_step = b.step("test", "Build and run the test");
-    b.default_step = test_step;
+    b.setDefaultStep(test_step);
 
     const test_exe = b.addTest(.{ .root_module = test_module });
     const run_test = b.addRunArtifact(test_exe);
