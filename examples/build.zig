@@ -10,7 +10,7 @@ pub fn build(b: *std.Build) void {
         const run_example = b.dependency(example_name, .{
             .target = target,
             .optimize = optimize,
-        }).builder.package.default_step;
+        }).package.default_step;
         const example_step = b.step(example_name, b.fmt("Run the '{s}' example", .{example_name}));
         example_step.dependOn(run_example);
         all_step.dependOn(example_step);
