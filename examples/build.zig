@@ -5,7 +5,7 @@ pub fn build(b: *std.Build) void {
     const all_step = b.step("all", "Run all examples");
     b.setDefaultStep(all_step);
 
-    for (b.available_deps) |available_dep| {
+    for (b.package.available_deps) |available_dep| {
         const example_name, _ = available_dep;
         const run_example = b.dependency(example_name, .{
             .target = target,
